@@ -4,6 +4,8 @@
     {
         static void Main(string[] args)
         {
+            #region Part01
+            #region Question1
             #region Question 1-a
             //1: a) What happens when a DeliveryAddress variable is copied into another variable
             //      and the copy is modified?
@@ -22,7 +24,7 @@
             // Modifying the object through one variable affects the other.
 
             #endregion
-
+            #endregion
             #region Question2
             //a) Identify at least three problems with this design from an encapsulation perspective.
 
@@ -36,6 +38,25 @@
             // Public properties provide controlled access to the fields.
             // Properties can control reading and writing and can apply validation before assigning values.
             #endregion
+            #endregion
+
+            #region Part02
+            DeliveryAddress deliveryAddress1 = new DeliveryAddress("New Cairo", "11 Street", 123);
+
+
+            DeliveryAddress deliveryAddress2 = deliveryAddress1;  // Copying the value of deliveryAddress_1 into deliveryAddress_2
+
+            deliveryAddress2.City = "Dokki";
+            deliveryAddress2.Street = "10 Street";
+            deliveryAddress2.BuildingNumber = 456;
+
+
+            Console.WriteLine($"Delivery Address 1: {deliveryAddress1.GetFullAddress()}");
+
+            Console.WriteLine($"Delivery Address 2: {deliveryAddress2.GetFullAddress()}");
+            #endregion
+
+
         }
     }
 }
