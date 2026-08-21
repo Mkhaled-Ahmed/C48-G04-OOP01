@@ -56,6 +56,176 @@
             Console.WriteLine($"Delivery Address 2: {deliveryAddress2.GetFullAddress()}");
             #endregion
 
+            #region part03
+
+            DeliveryCenter deliveryCenter = new DeliveryCenter();
+
+            #region Read And Add Shipments
+
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"--- Enter Shipment {i + 1} Data ---");
+
+                string trackingCode =
+                    ReadRequiredText("Tracking Code: ");
+
+                string description =
+                    ReadRequiredText("Description: ");
+
+                double weight =
+                    ReadPositiveDouble("Weight: ");
+
+                decimal deliveryFee =
+                    ReadPositiveDecimal("Delivery Fee: ");
+
+                string city =
+                    ReadRequiredText("City: ");
+
+                string street =
+                    ReadRequiredText("Street: ");
+
+                int buildingNumber =
+                    ReadInteger("Building Number: ");
+
+                DeliveryAddress destination = new DeliveryAddress(
+                    city,
+                    street,
+                    buildingNumber);
+
+                Shipment shipment = new Shipment(
+                    trackingCode,
+                    description,
+                    weight,
+                    deliveryFee,
+                    destination);
+
+                bool isAdded = deliveryCenter.AddShipment(shipment);
+
+                if (isAdded)
+                    Console.WriteLine("Shipment added successfully.");
+                else
+                    Console.WriteLine("Shipment could not be added.");
+
+                Console.WriteLine();
+            }
+
+            #endregion
+
+            #region Print Using Integer Indexer
+
+            Console.WriteLine("--- All Shipments ---");
+
+            for (int i = 0; i < 3; i++)
+            {
+                Shipment shipment = deliveryCenter[i];
+
+                if (!string.IsNullOrWhiteSpace(shipment.TrackingCode))
+                {
+                    Console.WriteLine($"--- Shipment {i + 1} ---");
+                    shipment.PrintShipment();
+                    Console.WriteLine();
+                }
+            }
+
+            #endregion
+
+            #region Search Using String Indexer
+
+            string searchTrackingCode =
+                ReadRequiredText("Enter a tracking code to search: ");
+
+            Shipment searchResult =
+                deliveryCenter[searchTrackingCode];
+
+            if (string.IsNullOrWhiteSpace(searchResult.TrackingCode))
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+            else
+            {
+                Console.WriteLine("Shipment found:");
+                searchResult.PrintShipment();
+            }
+
+            #endregion
+
+            #region Input Helper Methods
+
+            static string ReadRequiredText(string message)
+            {
+                while (true)
+                {
+                    Console.Write(message);
+
+                    string input =
+                        Console.ReadLine() ?? string.Empty;
+
+                    if (!string.IsNullOrWhiteSpace(input))
+                        return input;
+
+                    Console.WriteLine(
+                        "Value cannot be empty. Please try again.");
+                }
+            }
+
+            static double ReadPositiveDouble(string message)
+            {
+                while (true)
+                {
+                    Console.Write(message);
+
+                    bool isValid = double.TryParse(
+                        Console.ReadLine(),
+                        out double value);
+
+                    if (isValid && value > 0)
+                        return value;
+
+                    Console.WriteLine(
+                        "Enter a number greater than 0.");
+                }
+            }
+
+            static decimal ReadPositiveDecimal(string message)
+            {
+                while (true)
+                {
+                    Console.Write(message);
+
+                    bool isValid = decimal.TryParse(
+                        Console.ReadLine(),
+                        out decimal value);
+
+                    if (isValid && value > 0)
+                        return value;
+
+                    Console.WriteLine(
+                        "Enter a number greater than 0.");
+                }
+            }
+
+            static int ReadInteger(string message)
+            {
+                while (true)
+                {
+                    Console.Write(message);
+
+                    bool isValid = int.TryParse(
+                        Console.ReadLine(),
+                        out int value);
+
+                    if (isValid)
+                        return value;
+
+                    Console.WriteLine(
+                        "Enter a valid integer number.");
+                }
+            }
+
+            #endregion
+
+            #endregion
+
 
         }
     }
